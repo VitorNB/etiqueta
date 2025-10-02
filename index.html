@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressão Etiquetas Elgin L42 Pro - Dimensões Físicas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: center; }
+        .container { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); padding: 40px; max-width: 600px; width: 100%; }
+        h1 { color: #333; margin-bottom: 10px; font-size: 28px; text-align: center; }
+        .subtitle { color: #666; text-align: center; margin-bottom: 30px; font-size: 14px; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; color: #444; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; }
+        input[type="text"]:focus, input[type="number"]:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 10px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); }
+        .btn:active { transform: translateY(0); }
+        .btn-secondary { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .preview-area { margin-top: 30px; padding-top: 30px; border-top: 2px solid #e0e0e0; }
+        .preview-title { color: #333; font-weight: 600; margin-bottom: 15px; font-size: 18px; }
+        .etiqueta { border: 2px dashed #ccc; padding: 20px; margin-bottom: 15px; border-radius: 10px; background: #f9f9f9; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.6; }
+        .etiqueta-info { margin: 5px 0; }
+        .etiqueta-info strong { color: #667eea; }
+        .hidden { display: none; }
+        .alert { padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+        .alert-warning { background: #fff3e0; color: #ff9800; border-left: 4px solid #ff9800; }
+        .alert-info { background: #e3f2fd; color: #1976d2; border-left: 4px solid #1976d2; }
+
+        /* ========================================================= */
+        /* DIMENSÕES E IMPRESSÃO                                    */
+        /* ========================================================= */
+
+        @page {
+            size: 100mm 50mm landscape; 
+            margin: 0;
+        }
+
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                margin: 0;
+                width: 100mm !important;
+                height: auto !important; 
+                overflow: visible;
+            }
+
+            .container, .preview-area {
+                box-shadow: none; padding: 0; margin: 0; border: none; max-width: 100%;
+                width: 100mm !important;
+                height: auto !important;
+                overflow: visible;
+            }
+            
+            h1, .subtitle, .form-group, .btn, .preview-title, .alert { display: none; }
+
+            .etiqueta {
+                display: block; 
+                width: 100mm !important; 
+                height: 50mm !important;
+                
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                
+                background: white;
+                font-family: Arial, sans-serif;
+                position: relative; 
+                box-sizing: border-box; 
+                line-height: 1.2;
+
+                /* 👇 cada etiqueta ocupa uma página */
+                page-break-before: auto;
+                page-break-after: always; 
+                page-break-inside: avoid;
+            }
+
+            .etiqueta:last-child { 
+                page-break-after: auto !important;
+            }
+
+            .etiqueta-info { 
+                font-size: 14pt;
+                margin: 0;
+                color: black; 
+                position: absolute;
+                left: 5mm; 
+                width: 60mm;
+            }
+
+            .etiqueta-info:nth-child(1) { top: 5mm; }   /* NF */
+            .etiqueta-info:nth-child(2) { top: 15mm; }  /* Volume */
+            .etiqueta-info:nth-child(3) { top: 25mm; }  /* Data */
+
+            .etiqueta .volume-large {
+                position: absolute; 
+                top: 15mm;
+                right: 5mm; 
+                text-align: right;
+                font-size: 32pt;
+                font-weight: bold;
+                width: 30mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏷️ Impressão de Etiquetas</h1>
+        <p class="subtitle">Elgin L42 Pro - Ajuste Final (1 etiqueta por folha)</p>
+
+        <div class="alert alert-warning">
+            ⚠️ **IMPORTANTE:** Configure a impressora para **100mm x 50mm (Paisagem)**.  
+            Cada etiqueta será impressa em uma folha separada.
+        </div>
+
+        <form id="etiquetaForm">
+            <div class="form-group">
+                <label for="numeroNF">Número da Nota Fiscal:</label>
+                <input type="text" id="numeroNF" placeholder="Ex: 123456" required>
+            </div>
+
+            <div class="form-group">
+                <label for="qtdVolumes">Quantidade de Volumes:</label>
+                <input type="number" id="qtdVolumes" min="1" max="999" placeholder="Ex: 3" required>
+            </div>
+
+            <button type="submit" class="btn">📋 Gerar Preview</button>
+            <button type="button" class="btn btn-secondary hidden" id="btnImprimir">🖨️ Imprimir</button>
+        </form>
+
+        <div class="preview-area hidden" id="previewArea">
+            <h3 class="preview-title">Preview das Etiquetas:</h3>
+            <div id="etiquetasContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('etiquetaForm');
+        const previewArea = document.getElementById('previewArea');
+        const etiquetasContainer = document.getElementById('etiquetasContainer');
+        const btnImprimir = document.getElementById('btnImprimir');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const numeroNF = document.getElementById('numeroNF').value.trim();
+            const qtdVolumes = parseInt(document.getElementById('qtdVolumes').value);
+
+            if (!numeroNF || qtdVolumes < 1) {
+                alert('Por favor, preencha todos os campos corretamente.');
+                return;
+            }
+
+            gerarEtiquetas(numeroNF, qtdVolumes);
+        });
+
+        btnImprimir.addEventListener('click', function() {
+            window.print();
+        });
+
+        function gerarEtiquetas(numeroNF, qtdVolumes) {
+            etiquetasContainer.innerHTML = '';
+            const dataAtual = new Date().toLocaleDateString('pt-BR');
+
+            for (let i = 1; i <= qtdVolumes; i++) {
+                const etiqueta = document.createElement('div');
+                etiqueta.className = 'etiqueta';
+                etiqueta.innerHTML = `
+                    <div class="etiqueta-info"><strong>NOTA FISCAL:</strong> ${numeroNF}</div>
+                    <div class="etiqueta-info"><strong>VOLUME:</strong> ${i} de ${qtdVolumes}</div>
+                    <div class="etiqueta-info"><strong>DATA:</strong> ${dataAtual}</div>
+                    <div class="volume-large">${i}/${qtdVolumes}</div>
+                `;
+                etiquetasContainer.appendChild(etiqueta);
+            }
+
+            previewArea.classList.remove('hidden');
+            btnImprimir.classList.remove('hidden');
+            previewArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
